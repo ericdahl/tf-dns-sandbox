@@ -1,7 +1,7 @@
 output "ec2_jumphost" {
   value = {
-    public_ip  = aws_instance.jumphost.public_ip,
-    private_ip = aws_instance.jumphost.private_ip
+    public_ip         = aws_instance.jumphost.public_ip,
+    private_ip        = aws_instance.jumphost.private_ip
     security_group_id = aws_security_group.jumphost.id
   }
 }

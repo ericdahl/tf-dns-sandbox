@@ -7,11 +7,11 @@ resource "aws_security_group" "r53resolver_endpoint_outbound" {
 }
 
 resource "aws_security_group_rule" "r53resolver_endpoint_outbound_egress_dns" {
-  security_group_id = aws_security_group.r53resolver_endpoint_outbound.id
-  type              = "egress"
-  from_port         = 53
-  to_port           = 53
-  protocol          = "udp"
+  security_group_id        = aws_security_group.r53resolver_endpoint_outbound.id
+  type                     = "egress"
+  from_port                = 53
+  to_port                  = 53
+  protocol                 = "udp"
   source_security_group_id = aws_security_group.ec2_dns.id
 }
 
