@@ -45,7 +45,7 @@ resource "aws_network_interface" "dns" {
 }
 
 resource "aws_instance" "dns" {
-  ami = data.aws_ssm_parameter.amazon_linux_2.value
+  ami = data.aws_ssm_parameter.amazon_linux_2023.value
 
   instance_type = "t3a.nano"
   key_name      = aws_key_pair.default.key_name
@@ -63,10 +63,14 @@ yum install -y dnsmasq
 # listen on all interfaces/IPs
 sed -i 's/interface=lo/#interface=lo/' /etc/dnsmasq.conf
 
+# systemd-resolved already holds 127.0.0.53:53, so don't bind the wildcard address
+sed -i 's/^bind-interfaces/#bind-interfaces/' /etc/dnsmasq.conf
+echo 'bind-interfaces' >> /etc/dnsmasq.conf
+
 # simulate being some on-prem DNS host
 echo 'address=/a.onprem/1.2.3.4' >> /etc/dnsmasq.conf
 
-chkconfig dnsmasq on
+systemctl enable dnsmasq
 systemctl start dnsmasq
 
 EOF
